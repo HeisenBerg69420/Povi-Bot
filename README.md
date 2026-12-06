@@ -1,29 +1,4 @@
-# Desktop Pet Overlay
-
-Cross-platform scaffold for a transparent desktop pet based on Tauri 2,
-TypeScript and Rust.
-
-## Current status
-
-The pet renders frames from `public/assets/spritesheet.webp`, cycles through
-declarative animation states, walks horizontally, supports native window
-dragging and closes on right-click.
-
-A local webcam vision foundation is also present:
-
-- `src/vision.ts` captures webcam frames on demand, limits the frame rate and
-  forwards only one frame at a time.
-- `src-tauri/src/vision.rs` implements a two-stage, stateful interface for
-  foreground object detection followed by temporal action recognition.
-- The runnable backend is intentionally labelled `prototype`: it detects image
-  changes and classifies centroid motion, but does not pretend to be a trained
-  semantic model.
-- `src-tauri/src/movinet.rs` remains as the earlier MoViNet-compatible motion
-  prototype for compatibility.
-
-See [docs/vision-architecture.md](docs/vision-architecture.md) for the Rust vs.
-Python decision, API contracts, ONNX migration path, privacy requirements and
-model checklist.
+# Povi-Bot
 
 ## Vision commands
 
@@ -37,10 +12,7 @@ call `WebcamVisionStream.start(...)` from an explicit user action and show that
 the camera is active.
 
 During development, `ENABLE_VISION_DEBUG_VIEW` in `src/config.ts` controls a
-second window next to the pet. When enabled, it shows the local camera stream,
-foreground bounding boxes, action label, confidence and backend status. The
-window also provides camera start/stop controls. Set the variable to `false` to
-keep the window hidden and prevent camera startup.
+second window next to the pet. When enabled, it shows the local camera stream and more Debug-Pars
 
 ## Development
 
@@ -66,3 +38,6 @@ operating systems.
 The sprite sheet is 1536 × 2288 pixels and uses an 8 × 11 grid. Each frame is
 192 × 208 pixels. Update `src/spritesheet.ts` and the mappings in
 `src/animation.ts` when replacing the artwork.
+
+
+## LOOK AT DOCS FOR FURTHER DOCUMENTATION Yippie
